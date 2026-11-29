@@ -87,7 +87,7 @@ export default function Footer() {
               <FooterTooltip label="Contact Me" />
             </Link>
             <a
-              href="/docs/Pofei_Ran_CV.pdf"
+              href="/docs/Pofei_Ran_CV_UX_UI_Designer.pdf"
               target="_blank"
               rel="noreferrer"
               aria-label="Resume"
