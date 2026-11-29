@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Mail, MapPin, Phone, Check } from "lucide-react";
+import { Mail, MapPin, FileText, Check } from "lucide-react";
 import React, { useState } from "react";
 import { DecryptReveal } from "../components/ui/DecryptReveal";
 
@@ -140,12 +140,12 @@ export default function Contact() {
             )}
           </div>
 
-          {/* Contact Details Stack - Equal Margin Blocks Horizontally */}
-          <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          {/* Contact Details Stack - Content-Sized Blocks so Email Displays in Full */}
+          <div className="w-full flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 sm:gap-3 pt-1">
             {/* Email */}
             <button 
               onClick={() => handleCopy("ranpofei@gmail.com", "email")}
-              className="flex items-center gap-3 text-ink-black hover:text-ink-black/80 transition-colors group cursor-pointer text-left focus:outline-none p-2.5 rounded-xl hover:bg-black/5 w-full"
+              className="flex items-center gap-3 text-ink-black hover:text-ink-black/80 transition-colors group cursor-pointer text-left focus:outline-none p-2.5 rounded-xl hover:bg-black/5 w-full sm:w-auto"
             >
               <div className="w-10 h-10 bg-mist-gray rounded-full flex items-center justify-center border border-black/5 group-hover:scale-105 transition-transform flex-shrink-0">
                 {copied === "email" ? (
@@ -154,9 +154,9 @@ export default function Contact() {
                   <Mail className="w-4 h-4 text-ink-black" />
                 )}
               </div>
-              <div className="flex-1 min-w-0">
+              <div className="min-w-0">
                 <p className="text-[10px] font-bold tracking-[0.2em] text-ash-gray uppercase font-mono">Email</p>
-                <p className="text-xs sm:text-sm font-semibold text-ink-black truncate">
+                <p className="text-xs sm:text-sm font-semibold text-ink-black whitespace-nowrap">
                   {copied === "email" ? (
                     <span className="text-ink-black font-bold">Copied!</span>
                   ) : (
@@ -166,38 +166,31 @@ export default function Contact() {
               </div>
             </button>
             
-            {/* Phone */}
-            <button 
-              onClick={() => handleCopy("+46764502813", "phone")}
-              className="flex items-center gap-3 text-ink-black hover:text-ink-black/80 transition-colors group cursor-pointer text-left focus:outline-none p-2.5 rounded-xl hover:bg-black/5 w-full"
+            {/* Resume */}
+            <a
+              href="/docs/Pofei_Ran_CV_UX_UI_Designer.pdf"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Resume"
+              className="flex items-center gap-3 text-ink-black hover:text-ink-black/80 transition-colors group cursor-pointer text-left focus:outline-none p-2.5 rounded-xl hover:bg-black/5 w-full sm:w-auto"
             >
               <div className="w-10 h-10 bg-mist-gray rounded-full flex items-center justify-center border border-black/5 group-hover:scale-105 transition-transform flex-shrink-0">
-                {copied === "phone" ? (
-                  <Check className="w-4 h-4 text-ink-black" />
-                ) : (
-                  <Phone className="w-4 h-4 text-ink-black" />
-                )}
+                <FileText className="w-4 h-4 text-ink-black" />
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-[10px] font-bold tracking-[0.2em] text-ash-gray uppercase font-mono">Phone</p>
-                <p className="text-xs sm:text-sm font-semibold text-ink-black truncate">
-                  {copied === "phone" ? (
-                    <span className="text-ink-black font-bold">Copied!</span>
-                  ) : (
-                    "+46 764502813"
-                  )}
-                </p>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold tracking-[0.2em] text-ash-gray uppercase font-mono">Resume</p>
+                <p className="text-xs sm:text-sm font-semibold text-ink-black whitespace-nowrap">View my CV</p>
               </div>
-            </button>
+            </a>
 
             {/* Location */}
-            <div className="flex items-center gap-3 text-ink-black p-2.5 rounded-xl w-full">
+            <div className="flex items-center gap-3 text-ink-black p-2.5 rounded-xl w-full sm:w-auto">
               <div className="w-10 h-10 bg-mist-gray rounded-full flex items-center justify-center border border-black/5 flex-shrink-0">
                 <MapPin className="w-4 h-4 text-ink-black" />
               </div>
-              <div className="flex-1 min-w-0">
+              <div className="min-w-0">
                 <p className="text-[10px] font-bold tracking-[0.2em] text-ash-gray uppercase font-mono">Location</p>
-                <p className="text-xs sm:text-sm font-semibold text-ink-black truncate">Uppsala, Sweden</p>
+                <p className="text-xs sm:text-sm font-semibold text-ink-black whitespace-nowrap">Uppsala, Sweden</p>
               </div>
             </div>
           </div>
