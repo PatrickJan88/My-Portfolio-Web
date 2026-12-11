@@ -734,7 +734,7 @@ export function SeekrSection() {
         <section className="sticky top-0 w-full min-h-[100svh] lg:h-[100svh] flex flex-col justify-center bg-fog-white text-ink-black py-4 sm:py-6 md:py-8 shadow-[0_20px_60px_rgba(0,0,0,0.15)] rounded-none border-b border-mist-gray overflow-hidden">
           <div className="w-full h-full relative z-10 flex flex-col justify-center items-center">
             {/* Clean Header Block */}
-            <div className="w-full flex flex-col items-center text-center mb-8 md:mb-12 max-w-4xl mx-auto px-4 sm:px-6">
+            <div className="w-full flex flex-col items-center text-center mb-6 md:mb-10 max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-8">
               <motion.img
                 src="/home/seekr logo 1.webp"
                 alt="Seekr"
@@ -745,9 +745,9 @@ export function SeekrSection() {
                 className="h-9 md:h-12 lg:h-[60px] object-contain mb-6 inline-block"
               />
 
-              <p className="text-base sm:text-lg md:text-xl text-ink-black max-w-[85ch] font-mono leading-relaxed text-center text-pretty">
-                Track, evaluate, and land your next tech or academic role. <br className="hidden sm:block" />
-                <span className="block mt-2 sm:mt-1 text-pretty">I realized a problem that I'm tired of tracking applications across various platforms during my job search, so I collaborated with AI agents to address it.</span>
+              <p className="w-full text-base sm:text-lg md:text-xl text-ink-black max-w-[85ch] lg:max-w-none font-mono leading-relaxed text-center text-pretty text-perfect">
+                <span className="font-semibold">Track, evaluate, and land your next tech or academic role.</span><br className="hidden sm:block" />
+                <span className="block mt-2 sm:mt-1.5 text-pretty text-perfect">I got tired of tracking applications across various platforms during my job search, so I collaborated with AI agents to build a custom web app from end to end that keeps private data safe. I originally aimed it at industry roles and later scaled it up to academic positions, testing it with peers along the way to refine the experience.</span>
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-4 mt-6 md:mt-8">

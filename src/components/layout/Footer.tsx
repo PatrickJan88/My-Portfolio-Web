@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import MorphButton from "../ui/morph-button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Linkedin02Icon, GithubIcon, Mail01Icon, File01Icon } from "@hugeicons/core-free-icons";
+import FooterBurstHeart from "../ui/FooterBurstHeart";
 
 function FooterTooltip({ label }: { label: string }) {
   return (
@@ -34,24 +35,30 @@ export default function Footer() {
   return (
     <footer 
       className={cn(
-        "w-full relative z-20 flex flex-col items-center shrink-0 overflow-hidden transition-colors duration-500",
+        "w-full relative z-20 flex flex-col items-center shrink-0 overflow-x-clip transition-colors duration-500",
         "bg-[oklch(14.5%_0_none)] shadow-none border-none"
       )}
     >
-      <div className="w-full relative z-10 max-w-[1400px] pt-6 pb-4 md:pt-6 md:pb-4 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center md:items-start gap-5 md:gap-0">
+      <div className="w-full relative z-10 max-w-[1400px] py-8 md:py-9 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center md:items-start gap-6 md:gap-0">
         
         {/* Left side: Brand & Social */}
         <div className="flex flex-col items-center md:items-start gap-3">
           <div className="flex flex-col items-center md:items-start font-sans">
-            <Link to="/" className="text-[18px] font-bold tracking-tight text-white leading-none">
-              <LetterSwapForward label="POFEI" />
-            </Link>
-            <p className="text-[12px] tracking-[0.2em] font-bold mt-1.5 text-ash-gray leading-none">
-              Product Designer
+            <div className="flex items-center gap-2.5">
+              <Link
+                to="/"
+                className="inline-flex items-center text-[18px] font-bold tracking-tight text-white leading-none translate-y-[8px]"
+              >
+                <LetterSwapForward label="POFEI" />
+              </Link>
+              <FooterBurstHeart />
+            </div>
+            <p className="text-[12px] tracking-[0.2em] font-bold mt-3 text-ash-gray leading-none">
+              Product Designer & AI Builder
             </p>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 mt-2">
             <a
               href="https://www.linkedin.com/in/pofei-r-79586395/"
               target="_blank"

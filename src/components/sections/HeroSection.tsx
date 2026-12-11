@@ -52,25 +52,19 @@ export function HeroSection({ onIntroComplete }: HeroSectionProps) {
   });
 
   // Stage 1 (hero-bg-ascii-2.webp): Starts visible, eases out smoothly into Stage 2
-  const bg1Opacity = useTransform(smoothProgress, [0, 0.08, 0.26, 0.36], [1, 1, 0, 0]);
-  const bg1Scale = useTransform(smoothProgress, [0, 0.36], [1, 1.025]);
+  const bg1Opacity = useTransform(smoothProgress, [0, 0.14, 0.45, 0.65], [1, 1, 0, 0]);
+  const bg1Scale = useTransform(smoothProgress, [0, 0.65], [1, 1.025]);
 
-  // Stage 2 (hero-bg-ascii-1.webp): Eases in, holds comfortably, then slowly and naturally dissolves into Stage 3
-  const bg2Opacity = useTransform(smoothProgress, [0.08, 0.26, 0.44, 0.82], [0, 1, 1, 0]);
-  const bg2Scale = useTransform(smoothProgress, [0.1, 0.8], [0.985, 1.025]);
+  // Stage 2 (hero-bg-ascii-1.webp): Eases in and holds through the end of the hero scroll
+  const bg2Opacity = useTransform(smoothProgress, [0.14, 0.45, 1], [0, 1, 1]);
+  const bg2Scale = useTransform(smoothProgress, [0.14, 0.95], [0.985, 1.025]);
 
-  // Stage 3 (hero-bg-ascii-3-2.webp.webp): Very gradual ease-in starting at 44% and smoothly reaching full presence at 82%
-  const bg3Opacity = useTransform(smoothProgress, [0.44, 0.82, 1], [0, 1, 1]);
-  const bg3Scale = useTransform(smoothProgress, [0.44, 0.95], [0.985, 1.0]);
-
-  // Defer initialization of off-screen/invisible WebGL stages 2 and 3 until scroll progress approaches them
+  // Defer initialization of off-screen/invisible WebGL stage 2 until scroll progress approaches it
   const [stage2Enabled, setStage2Enabled] = useState(false);
-  const [stage3Enabled, setStage3Enabled] = useState(false);
 
   useEffect(() => {
     const unsub = smoothProgress.on("change", (latest) => {
       if (latest > 0.02) setStage2Enabled(true);
-      if (latest > 0.35) setStage3Enabled(true);
     });
 
     const idleTimer = setTimeout(() => {
@@ -83,20 +77,17 @@ export function HeroSection({ onIntroComplete }: HeroSectionProps) {
     };
   }, [smoothProgress]);
 
-  // Title & Subtitle dim continuously and slowly across Stage 1 to Stage 3, fading away by the final stage
-  // Stage 1 (0 -> ~0.3): Starts bright at 1.0, gently dims to ~0.78
-  // Stage 2 (0.3 -> ~0.65): Continues dimming down from ~0.78 to ~0.42
-  // Stage 3 (0.65 -> 0.96): Dims to a faint ghost at ~0.15 and gradually dissolves to 0
+  // Title & Subtitle dim continuously and slowly across Stage 1 to Stage 2, fading away before exit
   const textOpacity = useTransform(
     smoothProgress,
-    [0, 0.25, 0.55, 0.8, 0.96],
-    [1, 0.82, 0.52, 0.2, 0]
+    [0, 0.28, 0.6, 0.82, 0.96],
+    [1, 0.82, 0.5, 0.2, 0]
   );
   const textScale = useTransform(smoothProgress, [0, 0.96], [1, 0.95]);
   const textY = useTransform(smoothProgress, [0, 0.96], [0, -32]);
 
   return (
-    <div ref={containerRef} className="relative w-full h-[350vh] bg-black">
+    <div ref={containerRef} className="relative w-full h-[250vh] bg-black">
       {/* Sticky Fullscreen Viewport */}
       <section className="sticky top-0 w-full h-screen bg-black flex items-center justify-center overflow-hidden select-none z-10">
         
@@ -127,7 +118,7 @@ export function HeroSection({ onIntroComplete }: HeroSectionProps) {
             />
           </motion.div>
 
-          {/* STAGE 2 INTERMEDIATE BACKGROUND (hero-bg-ascii-1.webp) */}
+          {/* STAGE 2 FINAL BACKGROUND (hero-bg-ascii-1.webp) */}
           <motion.div
             style={{ opacity: bg2Opacity, scale: bg2Scale }}
             className="absolute inset-0 flex items-center justify-center pointer-events-auto z-[1]"
@@ -137,19 +128,6 @@ export function HeroSection({ onIntroComplete }: HeroSectionProps) {
               lowResImage="/home/hero-bg-ascii-1-low.webp"
               className="w-full h-full"
               enabled={stage2Enabled}
-            />
-          </motion.div>
-
-          {/* STAGE 3 REVEAL BACKGROUND (hero-bg-ascii-3.webp) */}
-          <motion.div
-            style={{ opacity: bg3Opacity, scale: bg3Scale }}
-            className="absolute inset-0 flex items-center justify-center pointer-events-auto z-[1]"
-          >
-            <FluidImage
-              image="/home/hero-bg-ascii-3.webp"
-              lowResImage="/home/hero-bg-ascii-3-low.webp"
-              className="w-full h-full"
-              enabled={stage3Enabled}
             />
           </motion.div>
 

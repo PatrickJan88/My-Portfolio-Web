@@ -74,22 +74,6 @@ const CASES: CaseItem[] = [
     },
     accentColor: "#FF7523",
   },
-  {
-    id: "health-app-design",
-    title: "Digital Health App",
-    category: "Product Design & Digital Health",
-    client: "Legent Health",
-    description:
-      "A seamless digital health experience natively integrated into the WeChat ecosystem, connecting patients with remote doctor consultations, localized education, and O2O pharmacy.",
-    link: "/projects/health-app-design",
-    bgImage: "/home/healthapp-case-cover-page.webp",
-    media: {
-      type: "image",
-      src: "/projects/health-app-design/cover-page.webp",
-      aspectRatio: "16/9",
-    },
-    accentColor: "#FF7523",
-  },
 ];
 
 export function SelectedCasesSection() {
@@ -117,14 +101,12 @@ export function SelectedCasesSection() {
       // 0.45 to 0.7: Case 1
       // 0.7 to 0.88: Case 2
       // 0.88 to 1.0: Case 3
-      if (v < 0.35) {
+      if (v < 0.42) {
         setActiveIndex(0);
-      } else if (v < 0.6) {
+      } else if (v < 0.72) {
         setActiveIndex(1);
-      } else if (v < 0.82) {
-        setActiveIndex(2);
       } else {
-        setActiveIndex(3);
+        setActiveIndex(2);
       }
     });
 
@@ -140,7 +122,7 @@ export function SelectedCasesSection() {
     <div
       ref={containerRef}
       id="selected-projects"
-      className="relative w-full min-h-[480vh] bg-[#0c0d0e] text-white selection:bg-[#FF7523] selection:text-white"
+      className="relative w-full min-h-[380vh] bg-[#0c0d0e] text-white selection:bg-[#FF7523] selection:text-white"
     >
       {/* 1. STICKY DYNAMIC SHADER BACKGROUND */}
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden z-0 pointer-events-none">

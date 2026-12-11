@@ -5,7 +5,7 @@ import { CountingNumber } from "../ui/counting-number";
 const stats = [
   { target: 20, suffix: "+", label: "Projects" },
   { target: 10, suffix: "+", label: "Client engagements" },
-  { target: 3, suffix: "+\u00A0yrs", label: "B2B Fintech" },
+  { target: 3, suffix: "\u00A0yrs", label: "B2B Fintech" },
   { target: 8, suffix: "\u00A0yrs", label: "UX/UI Design" },
 ];
 
