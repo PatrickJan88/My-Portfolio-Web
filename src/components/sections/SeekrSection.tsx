@@ -798,8 +798,8 @@ export function SeekrSection() {
               >
                 <div className="bento-card-item shrink-0 w-[85vw] sm:w-[340px] md:w-[380px] lg:w-[400px] xl:w-[420px] flex flex-col">
                   <MagnifiedBento 
-                    title="One-Click Match & Pipeline" 
-                    description="Instantly capture job details, score and rank listings against your background, and auto-fill your tracking pipeline in a single click." 
+                    title="Curated Matches For You" 
+                    description="Skip endless job scrolling. Get ranked role suggestions tailored to your CV and preferences, ready to track in one click." 
                   >
                     <OneClickCaptureCover />
                   </MagnifiedBento>
