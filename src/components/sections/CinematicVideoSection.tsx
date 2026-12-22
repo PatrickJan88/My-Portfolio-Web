@@ -6,24 +6,24 @@ import TypewriterText from "../ui/TypewriterText";
 export function CinematicVideoSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"]
+    offset: ["start start", "end end"],
   });
 
   // Spring-smoothed scroll progress for organic, springy ease-in dynamics
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 85,
     damping: 24,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   // Video entrance (card to full-screen) and dive-through expansion (1.0 -> 1.45)
   const videoScale = useTransform(smoothProgress, [0, 0.22, 0.52, 0.82], [0.85, 1.0, 1.0, 1.45]);
   const videoOpacity = useTransform(smoothProgress, [0, 0.14, 0.64, 0.82], [0.3, 1.0, 1.0, 0]);
   const borderRadius = useTransform(smoothProgress, [0, 0.22], ["28px", "0px"]);
-  
+
   // Cinematic dimming overlay that intensifies slightly as we dive through the bubble membrane
   const bubbleDimOpacity = useTransform(smoothProgress, [0, 0.55, 0.72, 0.82], [0.15, 0.2, 0.5, 0]);
 
@@ -72,7 +72,6 @@ export function CinematicVideoSection() {
     <div ref={containerRef} className="relative w-full h-[320vh] bg-black">
       {/* Sticky container that stays on screen while scrolling the 320vh height */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center z-0">
-        
         {/* Cinematic Video Layer with Bubble Expansion */}
         <motion.div
           style={{ scale: videoScale, opacity: videoOpacity, borderRadius }}
@@ -138,7 +137,7 @@ export function CinematicVideoSection() {
                     fontSize: "clamp(0.65rem, 0.95vw, 1.25rem)",
                     letterSpacing: "-0.03em",
                     lineHeight: "1.15em",
-                    textAlign: "center"
+                    textAlign: "center",
                   }}
                   transition={{
                     duration: 0.08,
@@ -181,6 +180,3 @@ export function CinematicVideoSection() {
     </div>
   );
 }
-
-
-
