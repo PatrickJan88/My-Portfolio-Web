@@ -649,9 +649,9 @@ export function SeekrSection() {
           </ShaderGradientCanvas>
         </div>
 
-        <div className="max-w-[1440px] mx-auto w-full h-full relative z-10 flex flex-col items-center">
-          {/* 1440px Browser Frame Container with Interactive Iframe */}
-          <div className="w-full h-full max-w-[1440px] rounded-[2rem] bg-black/40 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col relative">
+        <div className="max-w-[1440px] mx-auto w-full h-full relative z-10 flex flex-col items-center justify-center">
+          {/* 1440px Browser Frame Container with Interactive Iframe (locked to 16:9 on md+ to prevent intro video cropping) */}
+          <div className="w-full h-full md:h-auto md:aspect-[16/9] md:max-h-full max-w-[1440px] md:max-w-[min(1440px,calc((100svh-4rem)*16/9))] rounded-[2rem] bg-black/40 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col relative">
             {/* Browser Header Bar */}
             <div className="w-full bg-[#0D1117]/80 px-4 py-3 flex items-center justify-between gap-4 border-b border-white/5">
               {/* Window Dots */}
@@ -708,7 +708,7 @@ export function SeekrSection() {
                 playsInline
                 preload="auto"
                 onEnded={endIntroPlay}
-                className="w-full h-full object-cover bg-[#0A0D14]"
+                className="w-full h-full object-contain bg-[#0A0D14]"
               />
 
               {/* Visible Skip Intro Button */}
